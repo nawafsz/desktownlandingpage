@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeskTown | التسجيل المسبق - مستقبل العمل السحابي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --gold-gradient: linear-gradient(145deg, #c5a059, #a38144);
+            --gold-shadow: #7d6335;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* خلفية ثابتة - الصورة الأولى */
+        .bg-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.ibb.co/Lhy6S1m/image-56cc37.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -1;
+        }
+
+        /* الحاوية المتحركة */
+        .main-scroll {
+            height: 100vh;
+            overflow-y: scroll;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+            scroll-behavior: smooth;
+        }
+
+        /* تأثير الكريستال الشفاف (Glassmorphism) */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(150%);
+            -webkit-backdrop-filter: blur(25px) saturate(150%);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 45px 35px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            margin-bottom: 50px;
+        }
+
+        h1 { font-weight: 900; font-size: 3rem; margin: 0; letter-spacing: 2px; }
+        .tagline { color: #c5a059; font-weight: 700; margin-bottom: 35px; font-size: 1.2rem; }
+
+        /* الحقول بتصميم شفاف */
+        .input-box {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-family: 'Cairo';
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s ease;
+            text-align: right;
+        }
+
+        .input-box:focus {
+            border-color: #c5a059;
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.2);
+        }
+
+        /* زر 3D احترافي */
+        .btn-3d {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            background: var(--gold-gradient);
+            color: white;
+            font-weight: 900;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 8px 0 var(--gold-shadow), 0 15px 25px rgba(0,0,0,0.3);
+            transition: all 0.1s;
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 var(--gold-shadow), 0 8px 15px rgba(0,0,0,0.3);
+        }
+
+        /* المميزات والأيقونات */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.05);
+            padding: 15px 5px;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            font-size: 0.85rem;
+        }
+
+        .feature-item i {
+            display: block;
+            font-size: 1.8rem;
+            color: #c5a059;
+            margin-bottom: 8px;
+        }
+
+        /* قسم الصور التسويقية الجديد */
+        .services-section {
+            width: 100%;
+            max-width: 1200px;
+            margin: 50px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(197, 160, 89, 0.3);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px; /* أو adjust حسب الحاجة */
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .service-card-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .service-card-content h3 {
+            color: #c5a059;
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        .service-card-content p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+            opacity: 0.8;
+        }
+
+        .social-bar {
+            margin-top: 40px;
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .social-bar a {
+            color: white;
+            font-size: 1.6rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .social-bar a:hover { color: #c5a059; transform: scale(1.2); }
+
+        footer {
+            padding: 40px 0;
+            font-size: 0.9rem;
+            opacity: 0.6;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-fixed"></div>
+
+    <div class="main-scroll">
+        <div class="glass-card">
+            <h1>DESK TOWN</h1>
+            <p class="tagline">افتح مكتبك السحابي الآن</p>
+
+            <form action="https://formspree.io/f/mqakaypk" method="POST">
+                <input type="hidden" name="_cc" value="naifalzhrzni000@gmail.com">
+                
+                <input type="text" name="الاسم" class="input-box" placeholder="اسم العميل" required>
+                <input type="email" name="الايميل" class="input-box" placeholder="البريد الإلكتروني" required>
+                <input type="text" name="الشركة" class="input-box" placeholder="الشركة / المؤسسة" required>
+
+                <button type="submit" class="btn-3d">سجل الآن</button>
+            </form>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-bolt"></i>
+                    سرعة الإنجاز
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-cloud"></i>
+                    حرية كاملة
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-briefcase"></i>
+                    مهنية عالية
+                </div>
+            </div>
+
+            <div class="social-bar">
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+
+        <section class="services-section">
+            <div class="service-card">
+                <img src="easy-setup.png" alt="تأسيس سريع وسهل">
+                <div class="service-card-content">
+                    <h3>تأسيس مكتبك في دقيقة</h3>
+                    <p>انسَ الإجراءات المعقدة وتكاليف التأسيس المرتفعة. مع DESK TOWN، ابدأ رحلتك الريادية اليوم بخطوات بسيطة وفورية.</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="security.png" alt="أمان كامل لبياناتك">
+                <div class="service-card-content">
+                    <h3>أمان وموثوقية عالية</h3>
+                    <p>نولي حماية بياناتك أولوية قصوى. نستخدم أحدث تقنيات التشفير لضمان سرية معلوماتك وأمان مكاتبك الافتراضية.</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="global-access.png" alt="وصول عالمي بلا حدود">
+                <div class="service-card-content">
+                    <h3>مكتبك معك أينما كنت</h3>
+                    <p>تمتع بحرية العمل من أي مكان في العالم. منصتنا تكسر الحدود الجغرافية وتوفر لك وصولاً سلساً لمكتبك السحابي.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>منصة DESK TOWN &copy; 2026 | جميع الحقوق محفوظة</p>
+        </footer>
+    </div>
+
+</body>
+</html>
